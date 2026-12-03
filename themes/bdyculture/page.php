@@ -24,6 +24,13 @@ while ( have_posts() ) :
 
 		if ( $bdy_blocks ) {
 			bdy_render_page_blocks();
+
+			// Also render editor content (including WPBakery rows) saved in post_content.
+			// Some pages use both the theme's ACF blocks and WPBakery-built sections.
+			$bdy_editor_content = trim( (string) get_the_content() );
+			if ( '' !== $bdy_editor_content ) {
+				the_content();
+			}
 		} else {
 			?>
 			<section class="hero hero--inner hero--noform" aria-labelledby="hero-title"<?php echo bdy_featured_hero_style_attr(); // phpcs:ignore WordPress.Security.EscapeOutput -- helper returns an escaped style attribute. ?>>

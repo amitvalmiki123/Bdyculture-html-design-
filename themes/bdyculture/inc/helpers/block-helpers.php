@@ -277,7 +277,7 @@ function bdy_b_body( $html ) {
  * @return void
  */
 function bdy_service_booking_cta() {
-	$service_pages = array( 'physiotherapy', 'exercise-physiology', 'occupational-therapy', 'clinical-pilates' );
+	$service_pages = array( 'physiotherapy', 'exercise-physiology', 'occupational-therapy', 'clinical-pilates', 'sports-exercise-science' );
 
 	if ( ! in_array( bdy_page_key(), $service_pages, true ) ) {
 		return;
