@@ -53,7 +53,24 @@ function bdy_menu_icon( $url = '', $classes = array() ) {
 	$path = wp_parse_url( (string) $url, PHP_URL_PATH );
 	$slug = $path ? basename( untrailingslashit( $path ) ) : '';
 
-	return in_array( $slug, $icons, true ) ? $slug : '';
+	if ( in_array( $slug, $icons, true ) ) {
+		return $slug;
+	}
+
+	// Live menu URLs may include location suffixes, e.g. physiotherapy-chermside.
+	// Match the canonical service slug so URL changes do not silently drop icons.
+	foreach ( $icons as $icon ) {
+		if ( 0 === strpos( $slug, $icon . '-' ) ) {
+			return $icon;
+		}
+	}
+
+	// The public menu calls Clinical Pilates “Reformer Pilates”.
+	if ( 'reformer-pilates' === $slug || 0 === strpos( $slug, 'reformer-pilates-' ) ) {
+		return in_array( 'clinical-pilates', $icons, true ) ? 'clinical-pilates' : '';
+	}
+
+	return '';
 }
 
 /**
